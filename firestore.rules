@@ -1,0 +1,237 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Default-Deny Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Reusable Hardened Helpers ---
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isOwner() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && (
+          request.auth.token.email == 'habibsk838981@gmail.com'
+          || exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        );
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidWishesList(arr) {
+      return arr is list
+        && arr.size() >= 1
+        && arr.size() <= 12
+        && arr[0] is string
+        && arr[0].size() >= 1
+        && arr[0].size() <= 240;
+    }
+
+    function isValidSiteConfig(data) {
+      return data.keys().hasAll([
+          'nickname', 'birthdayDate', 'siteTitle',
+          'musicFilePath', 'musicMediaId', 'musicTrackTitle', 'musicArtistSubtitle',
+          'openingTitle', 'openingSubtitle', 'openingButtonLabel', 'openingEnvelopeHint',
+          'heroKicker', 'heroHeading', 'heroSubtitle', 'heroCtaLabel',
+          'memoriesKicker', 'memoriesHeading', 'memoriesSubheading',
+          'wishesKicker', 'wishesHeading', 'wishesSubheading', 'wishesTexts',
+          'letterKicker', 'letterHeading', 'letterSalutation', 'letterMessage', 'letterSignOff',
+          'blessingsKicker', 'blessingsHeading', 'blessingsMessage', 'blessingsClosingNote',
+          'finaleHeading', 'finaleMessage', 'finaleFinalLine',
+          'isPublished', 'ownerUid', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'nickname', 'birthdayDate', 'siteTitle',
+          'musicFilePath', 'musicMediaId', 'musicTrackTitle', 'musicArtistSubtitle',
+          'openingTitle', 'openingSubtitle', 'openingButtonLabel', 'openingEnvelopeHint',
+          'heroKicker', 'heroHeading', 'heroSubtitle', 'heroCtaLabel',
+          'memoriesKicker', 'memoriesHeading', 'memoriesSubheading',
+          'wishesKicker', 'wishesHeading', 'wishesSubheading', 'wishesTexts',
+          'letterKicker', 'letterHeading', 'letterSalutation', 'letterMessage', 'letterSignOff',
+          'blessingsKicker', 'blessingsHeading', 'blessingsMessage', 'blessingsClosingNote',
+          'finaleHeading', 'finaleMessage', 'finaleFinalLine',
+          'isPublished', 'ownerUid', 'updatedAt'
+        ])
+        && isValidString(data.nickname, 1, 60)
+        && isValidString(data.birthdayDate, 1, 80)
+        && isValidString(data.siteTitle, 1, 100)
+        && isValidString(data.musicFilePath, 0, 300)
+        && isValidString(data.musicMediaId, 0, 128)
+        && isValidString(data.musicTrackTitle, 1, 120)
+        && isValidString(data.musicArtistSubtitle, 1, 160)
+        && isValidString(data.openingTitle, 1, 160)
+        && isValidString(data.openingSubtitle, 1, 240)
+        && isValidString(data.openingButtonLabel, 1, 80)
+        && isValidString(data.openingEnvelopeHint, 1, 120)
+        && isValidString(data.heroKicker, 1, 80)
+        && isValidString(data.heroHeading, 1, 160)
+        && isValidString(data.heroSubtitle, 1, 320)
+        && isValidString(data.heroCtaLabel, 1, 80)
+        && isValidString(data.memoriesKicker, 1, 80)
+        && isValidString(data.memoriesHeading, 1, 160)
+        && isValidString(data.memoriesSubheading, 1, 320)
+        && isValidString(data.wishesKicker, 1, 80)
+        && isValidString(data.wishesHeading, 1, 160)
+        && isValidString(data.wishesSubheading, 1, 320)
+        && isValidWishesList(data.wishesTexts)
+        && isValidString(data.letterKicker, 1, 80)
+        && isValidString(data.letterHeading, 1, 160)
+        && isValidString(data.letterSalutation, 1, 100)
+        && isValidString(data.letterMessage, 1, 4000)
+        && isValidString(data.letterSignOff, 1, 120)
+        && isValidString(data.blessingsKicker, 1, 80)
+        && isValidString(data.blessingsHeading, 1, 160)
+        && isValidString(data.blessingsMessage, 1, 600)
+        && isValidString(data.blessingsClosingNote, 1, 120)
+        && isValidString(data.finaleHeading, 1, 160)
+        && isValidString(data.finaleMessage, 1, 400)
+        && isValidString(data.finaleFinalLine, 1, 200)
+        && data.isPublished is bool
+        && data.ownerUid == request.auth.uid
+        && data.updatedAt == request.time;
+    }
+
+    function isValidMemory(data, memoryId) {
+      return data.keys().hasAll([
+          'id', 'mediaId', 'caption', 'dateLabel',
+          'placeholderTone', 'tiltDeg', 'orderIndex',
+          'isPublished', 'ownerUid', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'mediaId', 'caption', 'dateLabel',
+          'placeholderTone', 'tiltDeg', 'orderIndex',
+          'isPublished', 'ownerUid', 'createdAt', 'updatedAt'
+        ])
+        && data.id == memoryId
+        && isValidId(data.id)
+        && isValidString(data.mediaId, 0, 128)
+        && (data.mediaId == '' || isValidId(data.mediaId))
+        && isValidString(data.caption, 1, 240)
+        && isValidString(data.dateLabel, 1, 80)
+        && data.placeholderTone in ['blush', 'lavender', 'champagne', 'peach', 'twilight', 'sage']
+        && data.tiltDeg is number && data.tiltDeg >= -10 && data.tiltDeg <= 10
+        && data.orderIndex is int && data.orderIndex >= 0 && data.orderIndex <= 200
+        && data.isPublished is bool
+        && data.ownerUid == request.auth.uid
+        && data.createdAt is timestamp
+        && data.updatedAt == request.time;
+    }
+
+    function isValidMediaAsset(data, mediaId) {
+      return data.keys().hasAll([
+          'id', 'kind', 'mimeType', 'fileName',
+          'totalChunks', 'totalBytes', 'isPublished', 'ownerUid', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'kind', 'mimeType', 'fileName',
+          'totalChunks', 'totalBytes', 'isPublished', 'ownerUid', 'createdAt'
+        ])
+        && data.id == mediaId
+        && isValidId(data.id)
+        && data.kind in ['image', 'audio']
+        && isValidString(data.mimeType, 1, 100)
+        && isValidString(data.fileName, 1, 180)
+        && data.totalChunks is int && data.totalChunks >= 1 && data.totalChunks <= 32
+        && data.totalBytes is int && data.totalBytes >= 1 && data.totalBytes <= 15000000
+        && data.isPublished is bool
+        && data.ownerUid == request.auth.uid
+        && data.createdAt == request.time;
+    }
+
+    function isValidMediaChunk(data) {
+      return data.keys().hasAll(['index', 'data', 'isPublished', 'ownerUid', 'createdAt'])
+        && data.keys().hasOnly(['index', 'data', 'isPublished', 'ownerUid', 'createdAt'])
+        && data.index is int && data.index >= 0 && data.index < 32
+        && isValidString(data.data, 1, 680000)
+        && data.isPublished is bool
+        && data.ownerUid == request.auth.uid
+        && data.createdAt == request.time;
+    }
+
+    // --- Connection Check Document ---
+    match /test/connection {
+      allow get: if isSignedIn() || resource == null;
+      allow list, write: if false;
+    }
+
+    // --- Admin Registry (Strictly Isolated) ---
+    match /admins/{uid} {
+      allow get: if isOwner() && request.auth.uid == uid;
+      allow list, write: if false;
+    }
+
+    // --- Published Site Configuration ---
+    match /siteConfig/{configId} {
+      allow get: if isValidId(configId) && configId == 'public' && (resource == null || existing().isPublished == true || isOwner());
+      allow list: if false;
+      allow create, update: if isOwner()
+        && isValidId(configId)
+        && configId == 'public'
+        && isValidSiteConfig(incoming());
+      allow delete: if false;
+    }
+
+    // --- Polaroid Memories Collection ---
+    match /memories/{memoryId} {
+      allow get: if isValidId(memoryId) && (existing().isPublished == true || isOwner());
+      allow list: if existing().isPublished == true || isOwner();
+      allow create: if isOwner()
+        && isValidId(memoryId)
+        && isValidMemory(incoming(), memoryId)
+        && incoming().createdAt == request.time;
+      allow update: if isOwner()
+        && isValidId(memoryId)
+        && isValidMemory(incoming(), memoryId)
+        && incoming().createdAt == existing().createdAt
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'mediaId', 'caption', 'dateLabel', 'placeholderTone',
+          'tiltDeg', 'orderIndex', 'isPublished', 'updatedAt'
+        ]);
+      allow delete: if isOwner() && isValidId(memoryId);
+    }
+
+    // --- Cloud Media Assets & Chunks (Photographs & MP3 Audio) ---
+    match /mediaAssets/{mediaId} {
+      allow get: if isValidId(mediaId) && (existing().isPublished == true || isOwner());
+      allow list: if isOwner();
+      allow create: if isOwner()
+        && isValidId(mediaId)
+        && isValidMediaAsset(incoming(), mediaId);
+      allow update: if false;
+      allow delete: if isOwner() && isValidId(mediaId);
+
+      match /chunks/{chunkId} {
+        allow get: if isValidId(mediaId) && isValidId(chunkId) && (existing().isPublished == true || isOwner());
+        allow list: if isValidId(mediaId) && (existing().isPublished == true || isOwner());
+        allow create: if isOwner()
+          && isValidId(mediaId)
+          && isValidId(chunkId)
+          && isValidMediaChunk(incoming())
+          && get(/databases/$(database)/documents/mediaAssets/$(mediaId)).data.ownerUid == request.auth.uid;
+        allow update: if false;
+        allow delete: if isOwner()
+          && isValidId(mediaId)
+          && isValidId(chunkId);
+      }
+    }
+  }
+}

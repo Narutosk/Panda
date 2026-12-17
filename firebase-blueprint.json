@@ -1,0 +1,196 @@
+{
+  "entities": {
+    "SiteConfig": {
+      "title": "SiteConfig",
+      "description": "Published birthday website text, settings, letter, wishes, blessings, and music reference.",
+      "type": "object",
+      "properties": {
+        "nickname": { "type": "string", "maxLength": 60 },
+        "birthdayDate": { "type": "string", "maxLength": 80 },
+        "siteTitle": { "type": "string", "maxLength": 100 },
+        "musicFilePath": { "type": "string", "maxLength": 300 },
+        "musicMediaId": { "type": "string", "maxLength": 128 },
+        "musicTrackTitle": { "type": "string", "maxLength": 120 },
+        "musicArtistSubtitle": { "type": "string", "maxLength": 160 },
+        "openingTitle": { "type": "string", "maxLength": 160 },
+        "openingSubtitle": { "type": "string", "maxLength": 240 },
+        "openingButtonLabel": { "type": "string", "maxLength": 80 },
+        "openingEnvelopeHint": { "type": "string", "maxLength": 120 },
+        "heroKicker": { "type": "string", "maxLength": 80 },
+        "heroHeading": { "type": "string", "maxLength": 160 },
+        "heroSubtitle": { "type": "string", "maxLength": 320 },
+        "heroCtaLabel": { "type": "string", "maxLength": 80 },
+        "memoriesKicker": { "type": "string", "maxLength": 80 },
+        "memoriesHeading": { "type": "string", "maxLength": 160 },
+        "memoriesSubheading": { "type": "string", "maxLength": 320 },
+        "wishesKicker": { "type": "string", "maxLength": 80 },
+        "wishesHeading": { "type": "string", "maxLength": 160 },
+        "wishesSubheading": { "type": "string", "maxLength": 320 },
+        "wishesTexts": {
+          "type": "array",
+          "description": "Ordered list of birthday wish strings (max 12)"
+        },
+        "letterKicker": { "type": "string", "maxLength": 80 },
+        "letterHeading": { "type": "string", "maxLength": 160 },
+        "letterSalutation": { "type": "string", "maxLength": 100 },
+        "letterMessage": { "type": "string", "maxLength": 4000 },
+        "letterSignOff": { "type": "string", "maxLength": 120 },
+        "blessingsKicker": { "type": "string", "maxLength": 80 },
+        "blessingsHeading": { "type": "string", "maxLength": 160 },
+        "blessingsMessage": { "type": "string", "maxLength": 600 },
+        "blessingsClosingNote": { "type": "string", "maxLength": 120 },
+        "finaleHeading": { "type": "string", "maxLength": 160 },
+        "finaleMessage": { "type": "string", "maxLength": 400 },
+        "finaleFinalLine": { "type": "string", "maxLength": 200 },
+        "isPublished": { "type": "boolean" },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "nickname",
+        "birthdayDate",
+        "siteTitle",
+        "musicFilePath",
+        "musicMediaId",
+        "musicTrackTitle",
+        "musicArtistSubtitle",
+        "openingTitle",
+        "openingSubtitle",
+        "openingButtonLabel",
+        "openingEnvelopeHint",
+        "heroKicker",
+        "heroHeading",
+        "heroSubtitle",
+        "heroCtaLabel",
+        "memoriesKicker",
+        "memoriesHeading",
+        "memoriesSubheading",
+        "wishesKicker",
+        "wishesHeading",
+        "wishesSubheading",
+        "wishesTexts",
+        "letterKicker",
+        "letterHeading",
+        "letterSalutation",
+        "letterMessage",
+        "letterSignOff",
+        "blessingsKicker",
+        "blessingsHeading",
+        "blessingsMessage",
+        "blessingsClosingNote",
+        "finaleHeading",
+        "finaleMessage",
+        "finaleFinalLine",
+        "isPublished",
+        "ownerUid",
+        "updatedAt"
+      ]
+    },
+    "MemoryItem": {
+      "title": "MemoryItem",
+      "description": "A Polaroid memory card in the scrapbook.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "mediaId": { "type": "string", "maxLength": 128 },
+        "caption": { "type": "string", "maxLength": 240 },
+        "dateLabel": { "type": "string", "maxLength": 80 },
+        "placeholderTone": {
+          "type": "string",
+          "enum": ["blush", "lavender", "champagne", "peach", "twilight", "sage"]
+        },
+        "tiltDeg": { "type": "number" },
+        "orderIndex": { "type": "integer" },
+        "isPublished": { "type": "boolean" },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "mediaId",
+        "caption",
+        "dateLabel",
+        "placeholderTone",
+        "tiltDeg",
+        "orderIndex",
+        "isPublished",
+        "ownerUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MediaAsset": {
+      "title": "MediaAsset",
+      "description": "Metadata for an uploaded photograph or MP3 audio file.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "kind": { "type": "string", "enum": ["image", "audio"] },
+        "mimeType": { "type": "string", "maxLength": 100 },
+        "fileName": { "type": "string", "maxLength": 180 },
+        "totalChunks": { "type": "integer" },
+        "totalBytes": { "type": "integer" },
+        "isPublished": { "type": "boolean" },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "kind",
+        "mimeType",
+        "fileName",
+        "totalChunks",
+        "totalBytes",
+        "isPublished",
+        "ownerUid",
+        "createdAt"
+      ]
+    },
+    "MediaChunk": {
+      "title": "MediaChunk",
+      "description": "Base64 slice of an uploaded media asset.",
+      "type": "object",
+      "properties": {
+        "index": { "type": "integer" },
+        "data": { "type": "string", "maxLength": 680000 },
+        "isPublished": { "type": "boolean" },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["index", "data", "isPublished", "ownerUid", "createdAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Explicit owner/admin authorization record.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/siteConfig/{configId}": {
+      "schema": { "$ref": "#/entities/SiteConfig" },
+      "description": "Stores published site settings, wishes, letter, blessings, and music pointer."
+    },
+    "/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/MemoryItem" },
+      "description": "Stores Polaroid scrapbook entries."
+    },
+    "/mediaAssets/{mediaId}": {
+      "schema": { "$ref": "#/entities/MediaAsset" },
+      "description": "Stores metadata for cloud-persisted photographs and MP3 audio."
+    },
+    "/mediaAssets/{mediaId}/chunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/MediaChunk" },
+      "description": "Stores bounded binary chunks for each uploaded media asset."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Restricted admin registry."
+    }
+  }
+}

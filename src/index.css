@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-cream: #fffbf7;
+    --bg-blush: #fbe8ee;
+    --bg-lavender: #efe8f7;
+    --accent-rose-gold: #b8736a;
+    --accent-rose-deep: #96524b;
+    --accent-lavender: #8c76b3;
+    --ink-primary: #2d2129;
+    --ink-secondary: #5c4b56;
+    --ink-muted: #867480;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--ink-primary);
+    background-color: var(--bg-cream);
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--bg-cream);
+  }
+}
+
+.font-display {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Custom animations — compositor-only (transform, opacity, filter) */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(1.5deg);
+  }
+}
+
+@keyframes floatBalloon {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-2deg);
+  }
+  50% {
+    transform: translate3d(6px, -20px, 0) rotate(2deg);
+  }
+}
+
+@keyframes cloudDrift {
+  0%, 100% {
+    transform: translate3d(-12px, 0, 0);
+  }
+  50% {
+    transform: translate3d(14px, -4px, 0);
+  }
+}
+
+@keyframes butterflyFlutter {
+  0%, 100% {
+    transform: scaleX(1) translateY(0);
+  }
+  50% {
+    transform: scaleX(0.45) translateY(-2px);
+  }
+}
+
+@keyframes butterflyFlight {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-6deg);
+  }
+  25% {
+    transform: translate3d(24px, -18px, 0) rotate(4deg);
+  }
+  50% {
+    transform: translate3d(48px, -6px, 0) rotate(8deg);
+  }
+  75% {
+    transform: translate3d(20px, 12px, 0) rotate(-4deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-6deg);
+  }
+}
+
+@keyframes candleFlicker {
+  0%, 100% {
+    transform: scale(1) rotate(-1deg);
+    opacity: 0.95;
+  }
+  33% {
+    transform: scale(1.06, 0.96) rotate(2deg);
+    opacity: 1;
+  }
+  66% {
+    transform: scale(0.95, 1.05) rotate(-2deg);
+    opacity: 0.9;
+  }
+}
+
+@keyframes twinkleStar {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes eqBar {
+  0%, 100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6.5s ease-in-out infinite;
+}
+
+.animate-float-balloon {
+  animation: floatBalloon 7.5s ease-in-out infinite;
+}
+
+.animate-cloud-drift {
+  animation: cloudDrift 14s ease-in-out infinite;
+}
+
+.animate-butterfly-wing {
+  transform-origin: center;
+  animation: butterflyFlutter 0.42s ease-in-out infinite;
+}
+
+.animate-butterfly-flight {
+  animation: butterflyFlight 12s ease-in-out infinite;
+}
+
+.animate-candle-flicker {
+  transform-origin: bottom center;
+  animation: candleFlicker 1.8s ease-in-out infinite;
+}
+
+.animate-twinkle {
+  animation: twinkleStar 3.6s ease-in-out infinite;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 3D Envelope perspective utilities */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float-slow,
+  .animate-float-balloon,
+  .animate-cloud-drift,
+  .animate-butterfly-wing,
+  .animate-butterfly-flight,
+  .animate-candle-flicker,
+  .animate-twinkle {
+    animation: none !important;
+  }
+}

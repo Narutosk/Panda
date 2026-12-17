@@ -1,0 +1,6 @@
+{
+  "name": "A Little World For Panda",
+  "description": "A dreamy, interactive birthday surprise website dedicated to Panda, featuring a magical opening envelope, background music player, Polaroid memory scrapbook, heartfelt letter, and serene blessings.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
